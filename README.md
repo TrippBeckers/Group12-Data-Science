@@ -12,6 +12,7 @@ The AFAD catalogue used for the project is stored in `data/raw/` and documented 
 | `data/raw/afad/afad_2026-12.json` | raw response of the AFAD web service (current window, outside the project period) |
 | `scripts/collect_afad.py` | monthly-chunk collection code: pauses, retries, splitting, resume, sha256 |
 | `scripts/import_afad_manual.py` | registers the manual export in the manifest without modifying it |
+| `scripts/format_report_docx.py` | applies the report layout (10.5 pt body, 8 pt tables, 2 cm margins) |
 | `notebooks/first_look.ipynb` | reproduces every number, table and figure of the report |
 | `logs/` | `api_check.md`, `manifest.csv` (one row per file with its sha256), collection log |
 | `reports/figures/`, `reports/tables/` | figures and tables produced by the notebook |
@@ -23,6 +24,8 @@ uv sync
 uv run python scripts/collect_afad.py --dry-run      # 143 monthly chunks, no request
 uv run python scripts/import_afad_manual.py data/raw/afad_manual/data.csv
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/first_look.ipynb
+uv run --with pypandoc-binary python -c "import pypandoc; pypandoc.convert_file('reports/data_collection_report.md', 'docx', outputfile='reports/AIEN4101_Earthquakes_Data_Collection_Report.docx', extra_args=['--resource-path=reports'])"
+uv run python scripts/format_report_docx.py
 ```
 
 **Why the history is a manual export.** In October 2026 AFAD reduced its public

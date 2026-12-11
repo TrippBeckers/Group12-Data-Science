@@ -7,6 +7,12 @@
   "outside_bbox": 0,
   "missing_magnitude": 0,
   "missing_depth": 0,
+  "missing_location": 20,
+  "near_duplicate_groups": 192,
+  "near_duplicate_extra_rows": 195,
+  "depth_nonpositive": 142,
+  "rms_zero": 91,
+  "magnitude_zero": 5,
   "files": [
     "data.csv"
   ],

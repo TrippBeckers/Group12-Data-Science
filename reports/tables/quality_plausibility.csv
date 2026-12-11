@@ -1,0 +1,6 @@
+Column,Check,Rows,Extreme
+depth,depth <= 0 km (above the surface),142,min -0.034 km
+depth,depth > 100 km,157,max 191.3 km
+rms,rms == 0 s (residual not reported),91,max 82.8 s
+rms,rms > 10 s (poorly constrained location),12,max 82.8 s
+magnitude,magnitude == 0.0 (floor value),5,min 0.0

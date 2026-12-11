@@ -2,6 +2,7 @@ Rows,Count,How identified
 Raw export,393129,every row of the raw file
 Duplicate eventID,0,same eventID in two rows
 "Same date + coordinates, different eventID",0,"same origin time and epicentre, different eventID"
+"Same origin second and place name, different eventID",195,"suspected near-duplicate (re-location); kept and flagged, see Section 6"
 Updated by AFAD (isEventUpdate),n/a,flag absent from the export; API-only field
 Outside the bounding box,0,"checked, expected 0"
 Without magnitude,0,magnitude is empty

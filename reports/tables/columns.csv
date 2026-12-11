@@ -1,0 +1,10 @@
+Column,Stored as,Scale,Discrete / continuous,Unit
+Date,datetime64,interval,continuous,UTC
+Longitude,float64,interval,continuous,degrees east
+Latitude,float64,interval,continuous,degrees north
+Depth,float64,ratio,continuous,km
+Rms,float64,ratio,continuous,s
+Type,object,nominal,discrete,—
+Magnitude,float64,interval (log scale),continuous,—
+Location,object,nominal,discrete,—
+EventID,"object (identifier, read as text)",nominal,discrete,—
