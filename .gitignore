@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw data: the raw files are committed only while the total stays below ~50 MB.
+# Above that, uncomment the two lines below and keep logs/manifest.csv (sha256).
+# data/raw/afad/
+# data/raw/afad_manual/
+
+# The legacy merged catalogue built by fetch_earthquakes.py is superseded by this
+# milestone and is not regenerated here.

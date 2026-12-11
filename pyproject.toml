@@ -1,0 +1,17 @@
+[project]
+name = "group12-earthquakes"
+version = "0.1.0"
+description = "AIEN4101 term project — Earthquakes in Türkiye (Group 12)"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "jupyter>=1.1",
+    "nbconvert>=7.16",
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,2 @@
+chunk,start,end,url,http_status,n_events,bytes,sha256,retrieved_at_utc,attempts,method
+2026-12,2026-12-01T00:00:00,2026-12-12T00:00:00,https://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter?start=2026-12-01T00:00:00&end=2026-12-12T00:00:00&minlat=35.5&maxlat=42.5&minlon=25.2&maxlon=45.2&format=json,200,974,313316,5b0d4046ad25420eb83e4d83fb48eda5660e60d53fff83de7495ee63c4c2bcfa,2026-12-11T14:06:08,1,api

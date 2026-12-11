@@ -1,0 +1,6 @@
+2026-12-11 15:06:01,964 INFO     collection 2015-01-01 00:00:00 -> 2026-11-30 23:59:59, bbox {'minlat': 35.5, 'maxlat': 42.5, 'minlon': 25.2, 'maxlon': 45.2}, cap 1000
+2026-12-11 15:06:02,169 INFO     collection 2015-01-01 00:00:00 -> 2026-11-30 23:59:59, bbox {'minlat': 35.5, 'maxlat': 42.5, 'minlon': 25.2, 'maxlon': 45.2}, cap 1000
+2026-12-11 15:06:08,260 INFO     collection 2026-12-01 00:00:00 -> 2026-12-12 00:00:00, bbox {'minlat': 35.5, 'maxlat': 42.5, 'minlon': 25.2, 'maxlon': 45.2}, cap 1000
+2026-12-11 15:06:08,620 INFO     2026-12: 974 events, 313316 bytes, HTTP 200
+2026-12-11 15:06:23,910 INFO     collection 2026-12-01 00:00:00 -> 2026-12-12 00:00:00, bbox {'minlat': 35.5, 'maxlat': 42.5, 'minlon': 25.2, 'maxlon': 45.2}, cap 1000
+2026-12-11 15:06:23,911 INFO     skip 2026-12 (already collected, sha256 ok)

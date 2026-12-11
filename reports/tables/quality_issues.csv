@@ -1,0 +1,4 @@
+Column,Issue,Rows,Examples
+depth,exactly 7.0 km (default-looking value),308,Ovacık (Tunceli) | Ege Denizi - [04.74 km] Dikili (İzmir) | Pasinler (Erzurum) | Yunak (Konya)
+country,event outside Türkiye but inside the box,30,İran | Irak | Bulgaristan | Suriye
+date,outside the collection period,974,2026-12-11 13:03:07 | 2026-12-11 12:53:39 | 2026-12-11 12:51:31 | 2026-12-11 12:43:02
