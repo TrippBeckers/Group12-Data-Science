@@ -1,5 +1,6 @@
 # Group12-Data-Sience
 This is the Repo for group 12 in the course Introduction to Data Sience at Isik Universitie
+![Bro where C](Bro%20no%20C.png)
 
 ## Part 1 - Data Collection
 
