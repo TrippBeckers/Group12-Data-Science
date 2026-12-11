@@ -1,9 +1,9 @@
 Rows,Count,How identified
-Raw export,974,every row of every raw file
-Duplicate eventID,0,"same eventID in two rows (overlapping chunks, re-export)"
+Raw export,393129,every row of the raw file
+Duplicate eventID,0,same eventID in two rows
 "Same date + coordinates, different eventID",0,"same origin time and epicentre, different eventID"
-Updated by AFAD (isEventUpdate),5,kept for now; only the latest version survives preprocessing
+Updated by AFAD (isEventUpdate),n/a,flag absent from the export; API-only field
 Outside the bounding box,0,"checked, expected 0"
 Without magnitude,0,magnitude is empty
 Without depth,0,depth is empty
-Unique events,974,974 - 0 - 0
+Unique events,393129,393129 - 0 - 0

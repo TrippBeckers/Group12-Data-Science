@@ -1,35 +1,43 @@
 {
-  "rows_raw": 974,
-  "unique_events": 974,
+  "rows_raw": 393129,
+  "unique_events": 393129,
   "duplicate_eventid": 0,
   "same_time_and_place_other_id": 0,
-  "updated_events": 5,
+  "updated_events": 0,
   "outside_bbox": 0,
   "missing_magnitude": 0,
   "missing_depth": 0,
   "files": [
-    "afad_2026-12.json"
+    "data.csv"
   ],
   "methods": [
-    "api"
+    "manual_csv"
   ],
-  "first_event_utc": "2026-12-01T13:32:01",
-  "last_event_utc": "2026-12-11T13:03:07",
-  "first_event_local": "2026-12-01T16:32:01",
-  "last_event_local": "2026-12-11T16:03:07",
-  "period_days": 9,
+  "first_event_utc": "2015-01-01T02:49:58",
+  "last_event_utc": "2026-11-30T23:49:23",
+  "first_event_local": "2015-01-01T05:49:58",
+  "last_event_local": "2026-12-01T02:49:23",
+  "period_days": 4351,
   "target": 50000,
-  "target_reached": false,
-  "n_columns": 20,
-  "magnitude_min": 0.4,
-  "magnitude_median": 1.5,
-  "magnitude_max": 5.5,
+  "target_reached": true,
+  "raw_columns": 9,
+  "n_columns": 15,
+  "magnitude_min": 0.0,
+  "magnitude_median": 1.6,
+  "magnitude_max": 7.7,
   "mag_type_counts": {
-    "ML": 969,
-    "MW": 5
+    "ML": 387407,
+    "Mw": 3317,
+    "MW": 2218,
+    "Md": 187
   },
-  "events_2023": 0,
-  "share_2023_pct": 0.0,
-  "benchmarks_found": 0,
+  "events_2023": 73947,
+  "share_2023_pct": 18.81,
+  "depth_7_exact": 152799,
+  "depth_7_share_pct": 38.87,
+  "benchmarks_found": 4,
+  "api_probe_rows": 974,
+  "api_probe_first": "2026-12-01T13:32:01",
+  "api_probe_last": "2026-12-11T13:03:07",
   "source": "AFAD earthquake catalogue, deprem.afad.gov.tr"
 }

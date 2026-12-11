@@ -84,13 +84,23 @@ def read_export(path: Path) -> pd.DataFrame:
     return pd.read_csv(path, sep=None, engine="python", encoding="utf-8-sig")
 
 
+def parse_dates(series: pd.Series) -> pd.Series:
+    """Parse AFAD timestamps: ISO 8601 from the API, ``dd.mm.yyyy HH:MM:SS`` from the export."""
+    text = series.astype(str).str.strip()
+    for fmt in ("%Y-%m-%dT%H:%M:%S", "%d.%m.%Y %H:%M:%S", "%Y-%m-%d %H:%M:%S"):
+        parsed = pd.to_datetime(text, format=fmt, errors="coerce")
+        if parsed.notna().mean() > 0.99:
+            return parsed
+    return pd.to_datetime(text, errors="coerce", dayfirst=True)
+
+
 def describe(path: Path) -> dict[str, object]:
     frame = read_export(path)
     rename = {column: canonical_name(column) for column in frame.columns}
     frame = frame.rename(columns={old: new for old, new in rename.items() if new})
     missing = [name for name in ("date", "latitude", "longitude", "magnitude") if name not in frame.columns]
 
-    dates = pd.to_datetime(frame["date"], errors="coerce") if "date" in frame.columns else pd.Series(dtype="datetime64[ns]")
+    dates = parse_dates(frame["date"]) if "date" in frame.columns else pd.Series(dtype="datetime64[ns]")
     lat = pd.to_numeric(frame.get("latitude"), errors="coerce")
     lon = pd.to_numeric(frame.get("longitude"), errors="coerce")
     outside = int(((lat < 35.5) | (lat > 42.5) | (lon < 25.2) | (lon > 45.2)).sum()) if lat.notna().any() else 0

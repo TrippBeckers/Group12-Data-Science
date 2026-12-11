@@ -1,4 +1,12 @@
 Column,Issue,Rows,Examples
-depth,exactly 7.0 km (default-looking value),308,Ovacık (Tunceli) | Ege Denizi - [04.74 km] Dikili (İzmir) | Pasinler (Erzurum) | Yunak (Konya)
-country,event outside Türkiye but inside the box,30,İran | Irak | Bulgaristan | Suriye
-date,outside the collection period,974,2026-12-11 13:03:07 | 2026-12-11 12:53:39 | 2026-12-11 12:51:31 | 2026-12-11 12:43:02
+depth,exactly 5.0 km (default-looking value),143,"Khoy, West Azarbaijan (İran) - [34.23 km] Özalp (Van) | Marmara Denizi | Bala (Ankara) | Ulubey (Uşak)"
+depth,exactly 7.0 km (default-looking value),152799,Ege Denizi - [14.79 km] Bodrum (Muğla) | Aladağ (Adana) | Yeşilyurt (Malatya) | Sincik (Adıyaman)
+depth,exactly 10.0 km (default-looking value),148,Hani (Diyarbakır) | Pütürge (Malatya) | Doğanşehir (Malatya) | Simav (Kütahya)
+depth,within ±0.1 km of 7 km,241221,7.06 | 7.0 | 7.09 | 6.95
+latitude/longitude,event in İran (inside the box),2224,"Khoy, West Azarbaijan (İran) - [39.20 km] Özalp (Van) | Maku, West Azarbaijan (İran) - [15.96 km] Doğubayazıt (Ağrı)"
+latitude/longitude,event in Irak (inside the box),1116,"Zakho, Duhok (Irak) - [09.24 km] Silopi (Şırnak) | Amedi, Duhok (Irak) - [42.52 km] Çukurca (Hakkari)"
+latitude/longitude,event in Suriye (inside the box),1250,"Azez, Halep (Suriye) - [27.76 km] Merkez (Kilis) | Ayn el-Arab, Halep (Suriye) - [32.15 km] Akçakale (Şanlıurfa)"
+latitude/longitude,event in Gürcistan (inside the box),1431,"Batum, Acara (Gürcistan) - [07.94 km] Borçka (Artvin) | Dmanisi, Kvemo Kartli (Gürcistan) - [57.74 km] Akyaka (Kars)"
+latitude/longitude,event in Ermenistan (inside the box),619,Aragatsotn (Ermenistan) - [49.24 km] Akyaka (Kars) | Shirak (Ermenistan) - [35.43 km] Akyaka (Kars)
+latitude/longitude,event in Bulgaristan (inside the box),262,"Yambol, Yanbolu (Bulgaristan) - [59.23 km] Lalapaşa (Edirne) | Dimitrovgrad, Hasköy (Bulgaristan) - [58.14 km] Merkez (Edirne)"
+latitude/longitude,event in Yunanistan (inside the box),50,"Rodopi, Anatoliki Makedonia kai Thraki (Yunanistan) - [53.68 km] Enez (Edirne) | Evros, Anatoliki Makedonia kai Thraki (Yunanistan) - [22.80 km] Merkez (Edirne)"

@@ -15,6 +15,8 @@ data/raw/afad/          one JSON response per API chunk, byte for byte
                         afad_YYYY-MM.json            monthly chunk
                         afad_YYYY-MM-DD_YYYY-MM-DD.json   weekly/daily sub-chunk
 data/raw/afad_manual/   catalogue exported by hand from the web page (unchanged)
+                        data.csv                  the export read by the notebook
+                        data.xlsx                 the same export in Excel format
 logs/manifest.csv       one row per chunk: dates, URL, HTTP status, rows, bytes,
                         sha256, retrieval time, attempts, method (api|manual_csv)
 logs/splits.csv         every chunk that had to be split, and why
@@ -57,7 +59,7 @@ history is exported by hand from the catalogue page:
    register it:
 
 ```bash
-uv run python scripts/import_afad_manual.py data/raw/afad_manual/<file>
+uv run python scripts/import_afad_manual.py data/raw/afad_manual/data.csv
 ```
 
 The registration script never modifies the file: it only computes its sha256,

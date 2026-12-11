@@ -1,7 +1,37 @@
 # Group12-Data-Sience
 This is the Repo for group 12 in the course Introduction to Data Sience at Isik Universitie
 
-## Part 1 - Data Collection
+## Milestone 2 — Data collection (AIEN4101, Fall 2026)
+
+The AFAD catalogue used for the project is stored in `data/raw/` and documented in
+`reports/AIEN4101_Earthquakes_Data_Collection_Report.docx`.
+
+| Path | Content |
+|---|---|
+| `data/raw/afad_manual/data.csv` | AFAD catalogue export, 1 Jan 2015 – 30 Nov 2026, 393,129 rows, unchanged |
+| `data/raw/afad/afad_2026-12.json` | raw response of the AFAD web service (current window, outside the project period) |
+| `scripts/collect_afad.py` | monthly-chunk collection code: pauses, retries, splitting, resume, sha256 |
+| `scripts/import_afad_manual.py` | registers the manual export in the manifest without modifying it |
+| `notebooks/first_look.ipynb` | reproduces every number, table and figure of the report |
+| `logs/` | `api_check.md`, `manifest.csv` (one row per file with its sha256), collection log |
+| `reports/figures/`, `reports/tables/` | figures and tables produced by the notebook |
+
+Quick start (the environment is managed by `uv`):
+
+```bash
+uv sync
+uv run python scripts/collect_afad.py --dry-run      # 143 monthly chunks, no request
+uv run python scripts/import_afad_manual.py data/raw/afad_manual/data.csv
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/first_look.ipynb
+```
+
+**Why the history is a manual export.** In October 2026 AFAD reduced its public
+web service to the latest 1,000 events (about ten days) and stopped serving
+`start`/`end` history; the full 2015–2026 catalogue is therefore exported by hand
+from the catalogue page. The two paths and the evidence are described in
+`logs/api_check.md` and in Section 2 of the report.
+
+## Part 1 - Data Collection (legacy, superseded)
 
 `data/earthquakes.csv` is a merged earthquake catalog for the Turkey region
 (latitude 35.8–42.2, longitude 25.6–44.8), currently about 176,000 events from

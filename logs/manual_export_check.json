@@ -1,0 +1,25 @@
+[
+  {
+    "file": "data/raw/afad_manual/data.csv",
+    "sha256": "68b8448a665194277f7b8c1277a67591cd905159bea88bdf505b152637150017",
+    "bytes": 36229383,
+    "rows": 393129,
+    "columns": [
+      "date",
+      "longitude",
+      "latitude",
+      "depth",
+      "Rms",
+      "type",
+      "magnitude",
+      "location",
+      "eventid"
+    ],
+    "missing_expected_columns": [],
+    "first_event": "2015-01-01T02:49:58",
+    "last_event": "2026-11-30T23:49:23",
+    "events_outside_bbox": 0,
+    "events_without_magnitude": 0,
+    "unique_event_ids": 393129
+  }
+]

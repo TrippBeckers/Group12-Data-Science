@@ -11,3 +11,7 @@ __pycache__/
 
 # The legacy merged catalogue built by fetch_earthquakes.py is superseded by this
 # milestone and is not regenerated here.
+
+# The Excel copy of the manual export is byte-different but row-identical to
+# data.csv; only the CSV is versioned.
+data/raw/afad_manual/*.xlsx
