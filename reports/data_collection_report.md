@@ -57,7 +57,7 @@ The export is a single query, not a concatenation of overlapping chunks, so it c
 | Method | manual download of the catalogue page export (2015–2026) plus automated requests to the public web service (current window, `scripts/collect_afad.py`) |
 | Scope | 1 Jan 2015 – 30 Nov 2026, bounding box 35.5–42.5 °N / 25.2–45.2 °E, no magnitude filter (Mc is estimated later). The box also contains events in Greece, Bulgaria, Georgia, Armenia, Iran, Iraq, Syria and the Aegean and Mediterranean seas |
 | Unit of observation | one row = one seismic event as reported by AFAD |
-| Size | 393,129 rows × 9 columns; 34.6 MiB CSV; 143 monthly chunks in the manifest |
+| Size | 393,129 rows × 9 columns; 34.6 MiB CSV; 2 entries in the manifest (one manual export, one API chunk) |
 | Columns | `Date`, `Longitude`, `Latitude`, `Depth`, `Rms`, `Type`, `Magnitude`, `Location`, `EventID` (Appendix A) |
 | Time zone of timestamps | UTC; Turkish local time = UTC + 3 h |
 | Magnitude types | ML 387,407 (98.54 %), Mw 3,317 (0.84 %), MW 2,218 (0.56 %), Md 187 (0.05 %); exactly one magnitude per event |
