@@ -1,3 +1,0 @@
-comparison,n_mainshocks,median_rate_before,median_rate_after,median_ratio_after_before,n_increase,W,p_value,significant_at_0.025
-early (0–30 d) vs before,21,0.5,13.2667,38.8333,20,1.0,0.0,True
-late (31–90 d) vs before,21,0.5,1.6167,4.0833,14,36.0,0.01,True
