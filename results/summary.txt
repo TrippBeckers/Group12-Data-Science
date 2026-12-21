@@ -1,0 +1,5 @@
+RQ1: Aegean has the highest rate (5,502 events/year above Mc); b-values range from 0.80 (Mediterranean) to 0.96 (Central Anatolia); 3 of 21 region pairs have overlapping 95% CIs.
+RQ2a: across 21 isolated mainshocks the median daily rate goes from 0.50 (before) to 13.27 (days 0–30, p = 1.9e-06) and 1.62 (days 31–90, p = 1.0e-02); Bonferroni α = 0.025.
+RQ2b: after the mainshock the median density in the 0–15 km ring is 1002 times the 100–150 km background (before the mainshock: 10 times).
+RQ2c: median Omori–Utsu p = 0.88 (IQR 0.75–1.01) over 20 reliable fits of 25 sequences; p changes by a median 0.14 across start times and Mc.
+RQ3: pooled PR-AUC (chance 0.42): threshold rule 0.83, gradient boosting 0.78 with local activity and 0.48 without; macro PR-AUC over blocks 0.69 ± 0.33. The learned models do not beat the one-feature threshold rule: prior local activity carries almost all of the signal, depth and magnitude add little.

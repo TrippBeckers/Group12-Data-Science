@@ -1,0 +1,6 @@
+,mean_drop_in_PR_AUC,sd_over_folds
+log_count_7d,0.2752,0.1832
+log_iet,0.0172,0.0173
+Magnitude,0.0003,0.0028
+depth_unresolved,0.0,0.0
+depth_res,-0.0035,0.0059
