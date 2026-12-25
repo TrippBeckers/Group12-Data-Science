@@ -1,6 +1,5 @@
 # Group12-Data-Sience
 This is the Repo for group 12 in the course Introduction to Data Sience at Isik Universitie
-![Bro where C](Bro%20no%20C.png)
 
 ## Project: Earthquakes in Türkiye (AFAD catalogue, 2015–2026)
 
