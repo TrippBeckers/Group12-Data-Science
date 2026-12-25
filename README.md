@@ -1,21 +1,22 @@
-# Group12-Data-Sience
-This is the Repo for group 12 in the course Introduction to Data Sience at Isik Universitie
+# Group12-Data-Science
+
+This is the Repo for group 12 in the course Introduction to Data Science at Isik Universitie
 
 ## Milestone 2 — Data collection (AIEN4101, Fall 2026)
 
 The AFAD catalogue used for the project is stored in `data/raw/` and documented in
 `reports/AIEN4101_Earthquakes_Data_Collection_Report.docx`.
 
-| Path | Content |
-|---|---|
-| `data/raw/afad_manual/data.csv` | AFAD catalogue export, 1 Jan 2015 – 30 Nov 2026, 393,129 rows, unchanged |
-| `data/raw/afad/afad_2026-12.json` | raw response of the AFAD web service (current window, outside the project period) |
-| `scripts/collect_afad.py` | monthly-chunk collection code: pauses, retries, splitting, resume, sha256 |
-| `scripts/import_afad_manual.py` | registers the manual export in the manifest without modifying it |
-| `scripts/format_report_docx.py` | applies the report layout (10.5 pt body, 8 pt tables, 2 cm margins) |
-| `notebooks/first_look.ipynb` | reproduces every number, table and figure of the report |
-| `logs/` | `api_check.md`, `manifest.csv` (one row per file with its sha256), collection log |
-| `reports/figures/`, `reports/tables/` | figures and tables produced by the notebook |
+| Path                                  | Content                                                                           |
+| ------------------------------------- | --------------------------------------------------------------------------------- |
+| `data/raw/afad_manual/data.csv`       | AFAD catalogue export, 1 Jan 2015 – 30 Nov 2026, 393,129 rows, unchanged          |
+| `data/raw/afad/afad_2026-12.json`     | raw response of the AFAD web service (current window, outside the project period) |
+| `scripts/collect_afad.py`             | monthly-chunk collection code: pauses, retries, splitting, resume, sha256         |
+| `scripts/import_afad_manual.py`       | registers the manual export in the manifest without modifying it                  |
+| `scripts/format_report_docx.py`       | applies the report layout (10.5 pt body, 8 pt tables, 2 cm margins)               |
+| `notebooks/first_look.ipynb`          | reproduces every number, table and figure of the report                           |
+| `logs/`                               | `api_check.md`, `manifest.csv` (one row per file with its sha256), collection log |
+| `reports/figures/`, `reports/tables/` | figures and tables produced by the notebook                                       |
 
 Quick start (the environment is managed by `uv`):
 
@@ -42,11 +43,11 @@ from the catalogue page. The two paths and the evidence are described in
 
 ### API endpoints used
 
-| Source | Endpoint | What it provides |
-|--------|----------|------------------|
-| AFAD | `https://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter` | The latest 1,000 events, all magnitudes (about M0.4+). Re-downloaded on every run and merged by event ID. |
-| USGS | `https://earthquake.usgs.gov/fdsnws/event/1/query` | History since 1970 with magnitude ≥ 3.0. Downloaded once. |
-| EMSC | `https://www.seismicportal.eu/fdsnws/event/1/query` | History since 2000 with magnitude 2.0–2.99. Downloaded once. |
+| Source | Endpoint                                                             | What it provides                                                                                          |
+| ------ | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| AFAD   | `https://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter` | The latest 1,000 events, all magnitudes (about M0.4+). Re-downloaded on every run and merged by event ID. |
+| USGS   | `https://earthquake.usgs.gov/fdsnws/event/1/query`                   | History since 1970 with magnitude ≥ 3.0. Downloaded once.                                                 |
+| EMSC   | `https://www.seismicportal.eu/fdsnws/event/1/query`                  | History since 2000 with magnitude 2.0–2.99. Downloaded once.                                              |
 
 The three sources cover different ranges on purpose: AFAD has the freshest and
 smallest events, EMSC fills the M2–M3 history, and USGS fills the older M3+
@@ -64,19 +65,19 @@ Notes:
 
 ### Output columns
 
-| Column | Description |
-|--------|-------------|
-| `Source` | `AFAD`, `USGS` or `EMSC` |
-| `EventID` | Source event ID; USGS/EMSC IDs are prefixed (`usgs-...`, `emsc-...`) to avoid collisions |
-| `Date` | Origin time, UTC, ISO 8601 |
-| `Latitude`, `Longitude` | Decimal degrees |
-| `Depth` | Depth in km |
-| `Magnitude` | Magnitude value |
-| `Type` | Magnitude type (e.g. `ML`, `MW`, `md`) |
-| `Rms` | Location RMS, when the source provides it |
-| `Location` | Place description |
-| `Country`, `Province`, `District`, `Neighborhood` | AFAD only; blank for USGS/EMSC |
-| `isEventUpdate`, `lastUpdateDate` | AFAD only; blank for USGS/EMSC |
+| Column                                            | Description                                                                              |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `Source`                                          | `AFAD`, `USGS` or `EMSC`                                                                 |
+| `EventID`                                         | Source event ID; USGS/EMSC IDs are prefixed (`usgs-...`, `emsc-...`) to avoid collisions |
+| `Date`                                            | Origin time, UTC, ISO 8601                                                               |
+| `Latitude`, `Longitude`                           | Decimal degrees                                                                          |
+| `Depth`                                           | Depth in km                                                                              |
+| `Magnitude`                                       | Magnitude value                                                                          |
+| `Type`                                            | Magnitude type (e.g. `ML`, `MW`, `md`)                                                   |
+| `Rms`                                             | Location RMS, when the source provides it                                                |
+| `Location`                                        | Place description                                                                        |
+| `Country`, `Province`, `District`, `Neighborhood` | AFAD only; blank for USGS/EMSC                                                           |
+| `isEventUpdate`, `lastUpdateDate`                 | AFAD only; blank for USGS/EMSC                                                           |
 
 Blank fields mean the source does not provide that information.
 
