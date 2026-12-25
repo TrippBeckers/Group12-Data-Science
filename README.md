@@ -1,4 +1,4 @@
-# Group12-Data-Sience
+# Group12-Data-Science
 This is the Repo for group 12 in the course Introduction to Data Sience at Isik Universitie
 
 ## Project: Earthquakes in Türkiye (AFAD catalogue, 2015–2026)
