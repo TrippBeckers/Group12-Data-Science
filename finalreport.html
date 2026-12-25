@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Report — Earthquakes in Türkiye (AFAD 2015–2026) | Group 12</title>
+  <style>
+    :root {
+      --navy: #0f2744;
+      --blue: #1d4e89;
+      --teal: #0e7490;
+      --accent: #c2410c;
+      --bg-soft: #f8fafc;
+      --bg-tint: #eff6ff;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm 14mm 17mm 14mm;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "AIEN4101 Introduction to Data Science · Group 12 · Earthquakes in Türkiye (2015–2026)";
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 0;
+      background: #e2e8f0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.52;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-container {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 18mm 16mm;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Cover / Title Header */
+    .cover {
+      border-top: 6px solid var(--navy);
+      border-bottom: 2px solid var(--border);
+      padding: 18px 0 16px 0;
+      margin-bottom: 18px;
+    }
+
+    .course-tag {
+      display: inline-block;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    .cover h1 {
+      margin: 0 0 6px 0;
+      font-size: 21pt;
+      line-height: 1.18;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .cover .subtitle {
+      margin: 0 0 14px 0;
+      font-size: 11pt;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 8.8pt;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px 0;
+      break-inside: avoid;
+    }
+
+    .kpi-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--blue);
+      border-radius: 5px;
+      padding: 9px 10px;
+    }
+
+    .kpi-card.accent {
+      border-top-color: var(--accent);
+    }
+
+    .kpi-card.teal {
+      border-top-color: var(--teal);
+    }
+
+    .kpi-val {
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-size: 7.8pt;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Headings */
+    h2 {
+      margin: 22px 0 8px 0;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--navy);
+      color: var(--navy);
+      font-size: 13.5pt;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sec-num {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    h3 {
+      margin: 14px 0 6px 0;
+      color: var(--blue);
+      font-size: 11pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h4 {
+      margin: 10px 0 4px 0;
+      color: var(--text);
+      font-size: 9.8pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 10px 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    code {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 8.5pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--bg-tint);
+      border-left: 4px solid var(--blue);
+      padding: 9px 12px;
+      border-radius: 0 5px 5px 0;
+      margin: 10px 0 12px 0;
+      font-size: 9.3pt;
+      break-inside: avoid;
+    }
+
+    .callout.warn {
+      background: #fff7ed;
+      border-left-color: var(--accent);
+    }
+
+    .callout strong {
+      color: var(--navy);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      font-weight: 600;
+      padding: 6px 7px;
+      border: 1px solid var(--navy);
+    }
+
+    td {
+      padding: 5px 7px;
+      border: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--bg-soft);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Figures */
+    .figure-block {
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 10px 0 14px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure-block img {
+      max-width: 100%;
+      max-height: 82mm;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-block.tall img {
+      max-height: 98mm;
+    }
+
+    .figure-caption {
+      margin-top: 6px;
+      font-size: 8.3pt;
+      color: var(--muted);
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .figure-caption strong {
+      color: var(--navy);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+      break-inside: avoid;
+    }
+
+    .pipeline-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px 0;
+      break-inside: avoid;
+    }
+
+    .pipe-step {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 8px 9px;
+      font-size: 8.4pt;
+    }
+
+    .pipe-step .step-head {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+      font-size: 8.8pt;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 9.5pt;
+      }
+      .page-container {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .figure-block img {
+        max-height: 78mm;
+      }
+      .figure-block.tall img {
+        max-height: 92mm;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-container">
+
+  <!-- COVER / HEADER -->
+  <header class="cover">
+    <span class="course-tag">AIEN4101 Introduction to Data Science · Fall 2026 · Final Project Report</span>
+    <h1>Earthquakes in Türkiye (AFAD Catalogue, 2015–2026)</h1>
+    <p class="subtitle">End-to-End Pipeline: Data Collection, Preprocessing, Statistical &amp; Machine Learning Analysis, and Interactive Visualization</p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <strong>Group 12 Members</strong>
+        Riyad Larbaoui (26COMP1051)<br>
+        Salma Zoubai (23SOFT1055)<br>
+        Tripp Beckers (26COMP1052)
+      </div>
+      <div class="meta-item">
+        <strong>Data Source &amp; Scope</strong>
+        AFAD (<em>Afet ve Acil Durum Yönetimi Başkanlığı</em>)<br>
+        <code>deprem.afad.gov.tr/event-catalog</code><br>
+        1 Jan 2015 – 30 Nov 2026 (UTC)
+      </div>
+      <div class="meta-item">
+        <strong>Repository Artifacts</strong>
+        <code>first_look.ipynb</code> · <code>preprocessing.ipynb</code><br>
+        <code>analysis.ipynb</code> · <code>visualization.ipynb</code><br>
+        <code>data/cleaned/</code> · <code>data/results/</code>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXECUTIVE SUMMARY KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val">370,740 → 358,305</div>
+      <div class="kpi-label">Raw AFAD events cleaned (96.6% retained; 29 columns)</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-val">M<sub>c</sub> = 1.7</div>
+      <div class="kpi-label">Conservative global completeness (153,008 events)</div>
+    </div>
+    <div class="kpi-card accent">
+      <div class="kpi-val">26.5× Surge</div>
+      <div class="kpi-label">Median daily rate 0.50 → 13.27/day (21 mainshocks, p=1.9e-6)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">0.831 PR-AUC</div>
+      <div class="kpi-label">1-feature local activity rule vs. 0.776 GBDT (chance 0.418)</div>
+    </div>
+  </div>
+
+  <p>
+    This report documents the complete data science workflow conducted by Group 12 on twelve years of instrumental seismicity in Türkiye. Using the official AFAD earthquake catalogue exported on 6 December 2026, we built a reproducible four-stage pipeline covering <strong>Data Collection</strong>, <strong>Data Preprocessing</strong>, <strong>Statistical &amp; Machine Learning Analysis (RQ1–RQ3)</strong>, and <strong>Interactive Data Visualization</strong>.
+  </p>
+
+  <div class="pipeline-bar">
+    <div class="pipe-step">
+      <div class="step-head">1. Data Collection</div>
+      Exported 370,740 raw events (9 cols) from AFAD; audited integrity in <code>first_look.ipynb</code>.
+    </div>
+    <div class="pipe-step">
+      <div class="step-head">2. Preprocessing</div>
+      17-step pipeline in <code>preprocessing.ipynb</code>: UTC/local time, flags, 50 km buffer, M<sub>c</sub>, Gardner–Knopoff.
+    </div>
+    <div class="pipe-step">
+      <div class="step-head">3. Analysis (RQ1–RQ3)</div>
+      Regional b-values, Wilcoxon rate tests, radial clustering, Omori–Utsu MLE, block-CV classification.
+    </div>
+    <div class="pipe-step">
+      <div class="step-head">4. Visualization</div>
+      6 interactive Plotly dashboards + static publication figures in <code>visualization.ipynb</code>.
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: DATA COLLECTION -->
+  <!-- ===================================================================== -->
+  <h2><span class="sec-num">1</span> Data Collection</h2>
+
+  <p>
+    All seismic records originate exclusively from <strong>AFAD</strong> (<em>Afet ve Acil Durum Yönetimi Başkanlığı</em>, <code>deprem.afad.gov.tr/event-catalog</code>). An initial prototype script (<code>fetch_earthquakes.py</code>) tested querying AFAD's REST API alongside USGS and EMSC feeds; however, because AFAD's public API endpoint returns only the latest 1,000 events, we discarded the multi-source script and exported the full single-source AFAD catalogue directly as <code>data/raw/earthquake_rawData.csv</code> on <strong>6 December 2026</strong>.
+  </p>
+
+  <h3>1.1 Export Parameters &amp; Raw Audit (<code>first_look.ipynb</code>)</h3>
+  <p>
+    To preserve data provenance, <code>first_look.ipynb</code> reads the raw CSV in read-only mode without modifying a single byte. The export covers <strong>01/01/2015 00:00:00 to 30/11/2026 23:59:59 (UTC)</strong> within the bounding box <strong>32.5353–44.9240° N</strong> and <strong>24.3895–46.0105° E</strong>, filtered to <em>Event Type = Earthquake</em> and <em>Just Catalog</em> with no depth or magnitude cutoffs.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Raw Attribute / Check</th>
+        <th>Observed Value</th>
+        <th>Implications for Preprocessing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Dimensions &amp; Encoding</td>
+        <td>370,740 rows × 9 columns (UTF-8 with BOM, newest first)</td>
+        <td>All 4,352 calendar days present; sort chronologically and convert to Parquet.</td>
+      </tr>
+      <tr>
+        <td>Missing Values &amp; Duplicates</td>
+        <td>0 missing cells; 0 duplicate <code>EventID</code>s or space-time keys</td>
+        <td>No imputation needed for missing raw fields; focus on semantic anomalies.</td>
+      </tr>
+      <tr>
+        <td>Timestamps (<code>Date</code>)</td>
+        <td>Text <code>DD.MM.YYYY HH:MM:SS</code> in UTC</td>
+        <td>Parse explicitly to <code>time_utc</code> and derive <code>time_local</code> (Europe/Istanbul).</td>
+      </tr>
+      <tr>
+        <td>Magnitude Scales (<code>Type</code>)</td>
+        <td>4 labels: <code>ML</code> (365,302), <code>Mw</code> (3,391), <code>MW</code> (1,967), <code>Md</code> (80)</td>
+        <td>Merge <code>MW</code> into <code>Mw</code>; compute M<sub>c</sub> and b-values on <code>ML</code> only; drop 3 <code>M=0.0</code> rows.</td>
+      </tr>
+      <tr>
+        <td>Depth Quality (<code>Depth</code>)</td>
+        <td>38.3% (141,927) at exactly 7.0 km; 97 rows ≤ 0 km; max 262.5 km</td>
+        <td>7.0 km is AFAD's unresolved default; flag rather than drop to avoid rate bias.</td>
+      </tr>
+      <tr>
+        <td>Spatial Bounding Box</td>
+        <td>Includes Hellenic &amp; Cyprus arcs beyond Turkish coastal waters</td>
+        <td>Parse <code>Location</code> text and apply a 50 km coastal buffer for offshore events.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: DATA PREPROCESSING -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+  <h2><span class="sec-num">2</span> Data Preprocessing</h2>
+
+  <p>
+    Implemented in <code>preprocessing.ipynb</code> and documented in <code>data/cleaned/preprocessing_log.md</code>, the 17-step pipeline (<strong>S1–S17</strong>) transforms <code>earthquake_rawData.csv</code> into <code>data/cleaned/earthquake_cleaned.csv</code> (and <code>.parquet</code>), alongside <code>mainshocks.csv</code> and <code>mc_estimates.csv</code>. Only <strong>12,435 rows (3.4%)</strong> are removed—strictly in Steps S5 and S13—leaving <strong>358,305 cleaned events</strong> across <strong>29 columns</strong>.
+  </p>
+
+  <h3>2.1 Cleaning, Flagging &amp; Geographic Scope (S1–S13)</h3>
+  <ul>
+    <li><strong>Time &amp; Identity (S1–S3):</strong> Parsed 370,740 timestamps into timezone-aware <code>time_utc</code> and derived <code>time_local</code> using historical <code>Europe/Istanbul</code> rules (correctly applying UTC+2 for 11,258 winter events prior to September 2016).</li>
+    <li><strong>Magnitude Standardization (S4–S5):</strong> Unified 1,967 <code>MW</code> labels into <code>Mw</code> (leaving <code>ML</code>: 365,302; <code>Mw</code>: 5,358; <code>Md</code>: 80). Removed <strong>3 placeholder events</strong> with <code>Magnitude = 0.0</code> (Köyceğiz, Çiçekdağı, Çamoluk), leaving 370,737 rows.</li>
+    <li><strong>Depth &amp; RMS Quality Flags (S6–S9):</strong> Set 97 non-physical depths (<code>Depth ≤ 0 km</code>: 95 at 0.0, 2 at −0.014) to <code>NaN</code> in <code>depth_km</code> while retaining the rows for rate counts. Flagged 174 intermediate-depth subduction events (<code>depth_gt_100km</code>), 141,927 default-depth events at exactly 7.0 km (<code>depth_fixed</code>), and 206 poor-fit locations with <code>Rms = 0</code> (82) or <code>Rms &gt; 2 s</code> (124) as <code>rms_flag</code>.</li>
+    <li><strong>Location Parsing &amp; 7 Regions (S10–S12):</strong> Extracted <code>water_body</code>, <code>distance_km</code>, <code>district</code>, and <code>province</code> from <code>Location</code> via regex (including 9 island-format rows). For 127 sea-only rows lacking a province (e.g., 112 in Marmara Sea), imputed district/province from the nearest located neighbour (median separation 0.2 km) and flagged <code>province_from_coords</code>. Mapped all 81 provinces to Türkiye's 7 geographical regions.</li>
+    <li><strong>50 km Coastal Buffer (S13):</strong> Removed <strong>12,432 offshore events</strong> located &gt; 50 km from the nearest Turkish settlement (Akdeniz 6,185; Ege Denizi 6,085; Karadeniz 162), including 5 events with M ≥ 5.5 along the Hellenic/Cyprus arcs. This reduced Aegean counts by 7.4% and Mediterranean counts by 4.2%, focusing regional results on land and nearshore seismicity.</li>
+  </ul>
+
+  <h3>2.2 Completeness Magnitude (M<sub>c</sub>) &amp; Gardner–Knopoff Labelling (S14–S16)</h3>
+  <p>
+    Using <code>ML</code> events only (353,677 events), we estimated completeness magnitude M<sub>c</sub> via Maximum Curvature + 0.2 (MAXC+0.2) and Goodness-of-Fit tests (GFT90, GFT95) across all of Türkiye, each of the 7 regions, and each year (2015–2026). All-Türkiye M<sub>c</sub> is <strong>1.6</strong>, regional M<sub>c</sub> ranges from <strong>1.4</strong> (Black Sea, Central Anatolia) to <strong>1.7</strong> (Mediterranean, Southeastern Anatolia), and the conservative global threshold is set to <strong>M<sub>c</sub> = 1.7</strong> (yielding <strong>153,008 events</strong>, 42.7%).
+  </p>
+  <p>
+    To separate background seismicity from aftershock sequences consistently across RQ2 and RQ3, we applied <strong>Gardner–Knopoff (1974)</strong> space–time windows to the 38 events with M ≥ 5.5 in the study area. This identified <strong>25 independent mainshocks</strong> (13 were absorbed as sequence members of larger earlier shocks) and labelled <strong>139,582 events (39.0%)</strong> as <code>post_mainshock = 1</code> (63,989 at M ≥ 1.7). For RQ2 paired tests, <strong>21 mainshocks</strong> met all four <code>rq2_usable</code> criteria (isolated, no counting-circle overlap with a larger active sequence, full 30-day pre-window, and full 31–90 day post-window).
+  </p>
+
+  <div class="two-col">
+    <div class="figure-block">
+      <img src="figures/figP1_buffer_kept_removed.png" alt="50 km coastal buffer kept vs removed events">
+      <div class="figure-caption"><strong>Figure P1.</strong> Spatial effect of the 50 km coastal buffer (Step S13): 358,305 retained nearshore/inland events vs. 12,432 removed offshore arc events.</div>
+    </div>
+    <div class="figure-block">
+      <img src="figures/figP2_mc.png" alt="Completeness magnitude estimates by region and year">
+      <div class="figure-caption"><strong>Figure P2.</strong> Completeness magnitude (M<sub>c</sub>) estimates across regions and years (ML only), motivating regional M<sub>c</sub> (1.4–1.7) for RQ1 and global M<sub>c</sub> = 1.7 for RQ2/RQ3.</div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: DATA ANALYSIS -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+  <h2><span class="sec-num">3</span> Data Analysis (RQ1 – RQ3)</h2>
+
+  <p>
+    All research questions were executed in <code>analysis.ipynb</code> against the cleaned dataset, with every metric exported to <code>data/results/*.csv</code>. Throughout the analysis, we emphasize that <strong>no model predicts individual earthquakes</strong>; all statistical and machine learning models describe historical catalogue structure using information available at or before each event.
+  </p>
+
+  <h3>3.1 RQ1: Regional Seismicity, Depths &amp; Gutenberg–Richter <em>b</em>-Values</h3>
+  <p>
+    Evaluating each region above its own M<sub>c</sub> over the 11.92-year span reveals sharp tectonic contrasts. The <strong>Aegean</strong> exhibits the highest overall rate (<strong>5,501.7 events/yr</strong> above M<sub>c</sub>=1.5), whereas the <strong>Mediterranean</strong> (42.6 M4+/yr, max M 7.7) and <strong>Southeastern Anatolia</strong> (max M 6.6) are heavily shaped by the 2023 Kahramanmaraş sequence, with 57.4% and 59.2% of their events classified as post-mainshock. Gutenberg–Richter <em>b</em>-values (computed on <code>ML</code> with 1,000-resample bootstrap 95% CIs) range from <strong>0.797</strong> (Mediterranean) to <strong>0.963</strong> (Central Anatolia). When restricted to background events only (<code>post_mainshock == 0</code>), <em>b</em>-values rise in sequence-dominated regions (e.g., Mediterranean 0.797 → 0.874; Southeastern Anatolia 0.835 → 0.972).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Region</th>
+        <th class="num">M<sub>c</sub></th>
+        <th class="num">Events ≥ M<sub>c</sub></th>
+        <th class="num">Rate / yr</th>
+        <th class="num">M4+ / yr</th>
+        <th class="num">Max M</th>
+        <th class="num">Fixed 7 km</th>
+        <th class="num">Resolved Depth Med (IQR)</th>
+        <th class="num"><em>b</em>-value (95% CI)</th>
+        <th class="num"><em>b</em> (Bg)</th>
+        <th class="num">Post-MS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Aegean</td>
+        <td class="num">1.5</td>
+        <td class="num">65,553</td>
+        <td class="num">5,501.7</td>
+        <td class="num">35.1</td>
+        <td class="num">6.6</td>
+        <td class="num">35.1%</td>
+        <td class="num">7.03 (1.61)</td>
+        <td class="num">0.902 (0.896–0.908)</td>
+        <td class="num">0.937</td>
+        <td class="num">32.7%</td>
+      </tr>
+      <tr>
+        <td>Eastern Anatolia</td>
+        <td class="num">1.6</td>
+        <td class="num">36,633</td>
+        <td class="num">3,074.5</td>
+        <td class="num">39.4</td>
+        <td class="num">6.8</td>
+        <td class="num">34.0%</td>
+        <td class="num">7.05 (2.91)</td>
+        <td class="num">0.822 (0.815–0.829)</td>
+        <td class="num">0.852</td>
+        <td class="num">42.9%</td>
+      </tr>
+      <tr>
+        <td>Marmara</td>
+        <td class="num">1.5</td>
+        <td class="num">33,274</td>
+        <td class="num">2,792.6</td>
+        <td class="num">18.4</td>
+        <td class="num">6.2</td>
+        <td class="num">23.4%</td>
+        <td class="num">7.05 (2.42)</td>
+        <td class="num">0.869 (0.861–0.877)</td>
+        <td class="num">0.908</td>
+        <td class="num">43.1%</td>
+      </tr>
+      <tr>
+        <td>Mediterranean</td>
+        <td class="num">1.7</td>
+        <td class="num">32,199</td>
+        <td class="num">2,702.4</td>
+        <td class="num">42.6</td>
+        <td class="num">7.7</td>
+        <td class="num">32.6%</td>
+        <td class="num">7.04 (1.91)</td>
+        <td class="num">0.797 (0.790–0.805)</td>
+        <td class="num">0.874</td>
+        <td class="num">57.4%</td>
+      </tr>
+      <tr>
+        <td>Central Anatolia</td>
+        <td class="num">1.4</td>
+        <td class="num">13,121</td>
+        <td class="num">1,101.2</td>
+        <td class="num">5.8</td>
+        <td class="num">5.3</td>
+        <td class="num">27.7%</td>
+        <td class="num">7.02 (0.67)</td>
+        <td class="num">0.963 (0.948–0.978)</td>
+        <td class="num">0.973</td>
+        <td class="num">4.2%</td>
+      </tr>
+      <tr>
+        <td>Southeastern Anatolia</td>
+        <td class="num">1.7</td>
+        <td class="num">9,002</td>
+        <td class="num">755.5</td>
+        <td class="num">11.2</td>
+        <td class="num">6.6</td>
+        <td class="num">33.2%</td>
+        <td class="num">7.04 (1.35)</td>
+        <td class="num">0.835 (0.818–0.850)</td>
+        <td class="num">0.972</td>
+        <td class="num">59.2%</td>
+      </tr>
+      <tr>
+        <td>Black Sea</td>
+        <td class="num">1.4</td>
+        <td class="num">6,722</td>
+        <td class="num">564.2</td>
+        <td class="num">4.9</td>
+        <td class="num">5.9</td>
+        <td class="num">22.9%</td>
+        <td class="num">7.07 (3.25)</td>
+        <td class="num">0.892 (0.873–0.912)</td>
+        <td class="num">0.905</td>
+        <td class="num">12.8%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="figure-block">
+      <img src="figures/fig2_region_rate_bvalue.png" alt="Regional annual rates and b-values">
+      <div class="figure-caption"><strong>Figure 1 (RQ1).</strong> Annual event rates above regional M<sub>c</sub> and Gutenberg–Richter <em>b</em>-values (with 95% bootstrap CIs) across Türkiye's seven regions.</div>
+    </div>
+    <div class="figure-block">
+      <img src="figures/fig3_gutenberg_richter_regions.png" alt="Gutenberg-Richter frequency-magnitude distributions">
+      <div class="figure-caption"><strong>Figure 2 (RQ1).</strong> Regional Frequency–Magnitude Distributions (FMD) showing power-law scaling above M<sub>c</sub> and flatter slopes in sequence-heavy regions.</div>
+    </div>
+  </div>
+
+  <h3>3.2 RQ2: Aftershock Rate Surge, Radial Clustering &amp; Omori–Utsu Decay</h3>
+  <ul>
+    <li><strong>RQ2a — Daily Rate Surge:</strong> Across the 21 isolated <code>rq2_usable</code> mainshocks (M ≥ 5.5, counting M ≥ 1.7 within L<sub>GK</sub>), two-sided Wilcoxon signed-rank tests (Bonferroni α = 0.025) confirm significant rate increases. Median daily rate jumps from <strong>0.50/day</strong> before (−30 to −1 d) to <strong>13.27/day</strong> in days 0–30 (<em>W</em> = 1.0, <em>p</em> = 1.9 × 10<sup>−6</sup>; 20/21 increase; median ratio 38.8×) and remains elevated at <strong>1.62/day</strong> in days 31–90 (<em>W</em> = 36.0, <em>p</em> = 0.010; 14/21 increase; median ratio 4.1×).</li>
+    <li><strong>RQ2b — Spatial Clustering:</strong> Measuring radial event density (events/km²) in concentric rings around each mainshock shows extreme epicentral concentration. In days 0–30, median density in the <strong>0–15 km</strong> ring reaches <strong>0.3155 events/km²</strong>—<strong>1,002×</strong> the 100–150 km background ring (0.000535)—compared to <strong>9.9×</strong> before the mainshock.</li>
+    <li><strong>RQ2c — Omori–Utsu Decay:</strong> Maximum-likelihood fits of <em>n(t) = K / (t + c)<sup>p</sup></em> (Ogata 1983) across the 25 sequences yield a median decay exponent <strong><em>p</em> = 0.88</strong> (IQR 0.75–1.01) over 20 reliable fits. Sensitivity checks across start times <em>S</em> ∈ {0.01, 0.1, 1, 3} days and sequence-specific M<sub>c</sub> shift <em>p</em> by a median of <strong>0.14</strong>, confirming robustness against early aftershock incompleteness.</li>
+  </ul>
+
+  <div class="two-col">
+    <div class="figure-block">
+      <img src="figures/fig4_paired_rates.png" alt="Paired before/early/late daily rates">
+      <div class="figure-caption"><strong>Figure 3 (RQ2a).</strong> Paired daily event rates before (−30 to −1 d), early (0–30 d), and late (31–90 d) for the 21 isolated mainshocks.</div>
+    </div>
+    <div class="figure-block">
+      <img src="figures/fig5_radial_density.png" alt="Radial event density rings">
+      <div class="figure-caption"><strong>Figure 4 (RQ2b).</strong> Radial event density across distance rings before vs. after mainshocks, showing a 1,002× surge in the 0–15 km core.</div>
+    </div>
+  </div>
+
+  <div class="figure-block">
+    <img src="figures/fig6_omori_decay.png" alt="Omori-Utsu decay p-values and sensitivity">
+    <div class="figure-caption"><strong>Figure 5 (RQ2c).</strong> Modified Omori–Utsu decay exponent <em>p</em> across sequences and sensitivity to start time <em>S</em> and sequence-specific M<sub>c</sub>.</div>
+  </div>
+
+  <h3>3.3 RQ3: Post-Mainshock vs. Background Classification &amp; Ablation</h3>
+  <p>
+    Using all M ≥ 1.7 events (excluding mainshocks themselves), we evaluated whether features known at event time—<code>depth_km</code> (with <code>depth_unresolved</code> indicator), <code>Magnitude</code>, <code>log_count_7d</code> (events within 50 km in prior 7 days), and <code>log_iet</code> (log inter-event time within 50 km)—can distinguish <code>post_mainshock = 1</code> from background events. To prevent data leakage, we used <strong>sequence-preserving 5-fold chronological block cross-validation</strong> (overlapping sequences grouped into single blocks; background grouped into half-year blocks).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Model / Baseline</th>
+        <th class="num">Macro Precision</th>
+        <th class="num">Macro Recall</th>
+        <th class="num">Macro F1</th>
+        <th class="num">Macro PR-AUC (SD)</th>
+        <th class="num">Pooled Precision</th>
+        <th class="num">Pooled Recall</th>
+        <th class="num">Pooled F1</th>
+        <th class="num">Pooled PR-AUC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Majority class (chance)</td>
+        <td class="num">0.000</td>
+        <td class="num">0.000</td>
+        <td class="num">0.000</td>
+        <td class="num">0.381 (0.279)</td>
+        <td class="num">0.000</td>
+        <td class="num">0.000</td>
+        <td class="num">0.000</td>
+        <td class="num">0.418</td>
+      </tr>
+      <tr>
+        <td><strong>Threshold on local activity</strong></td>
+        <td class="num">0.603</td>
+        <td class="num">0.858</td>
+        <td class="num">0.667</td>
+        <td class="num"><strong>0.702</strong> (0.333)</td>
+        <td class="num">0.699</td>
+        <td class="num">0.867</td>
+        <td class="num">0.774</td>
+        <td class="num"><strong>0.831</strong></td>
+      </tr>
+      <tr>
+        <td>Logistic regression (all features)</td>
+        <td class="num">0.654</td>
+        <td class="num">0.766</td>
+        <td class="num">0.664</td>
+        <td class="num">0.700 (0.337)</td>
+        <td class="num">0.758</td>
+        <td class="num">0.787</td>
+        <td class="num">0.772</td>
+        <td class="num">0.780</td>
+      </tr>
+      <tr>
+        <td>Gradient boosting (all features)</td>
+        <td class="num">0.616</td>
+        <td class="num">0.834</td>
+        <td class="num">0.672</td>
+        <td class="num">0.690 (0.332)</td>
+        <td class="num">0.722</td>
+        <td class="num">0.864</td>
+        <td class="num">0.787</td>
+        <td class="num">0.776</td>
+      </tr>
+      <tr>
+        <td>Logistic regression (no local activity)</td>
+        <td class="num">0.426</td>
+        <td class="num">0.462</td>
+        <td class="num">0.410</td>
+        <td class="num">0.430 (0.297)</td>
+        <td class="num">0.480</td>
+        <td class="num">0.500</td>
+        <td class="num">0.490</td>
+        <td class="num">0.478</td>
+      </tr>
+      <tr>
+        <td>Gradient boosting (no local activity)</td>
+        <td class="num">0.420</td>
+        <td class="num">0.536</td>
+        <td class="num">0.440</td>
+        <td class="num">0.426 (0.295)</td>
+        <td class="num">0.489</td>
+        <td class="num">0.590</td>
+        <td class="num">0.535</td>
+        <td class="num">0.476</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Key Ablation &amp; Error Finding:</strong> Learned models do not outperform a simple one-feature threshold on <code>log_count_7d</code> (0.831 pooled PR-AUC vs. 0.776 for GBDT). Permutation importance confirms <code>log_count_7d</code> drives nearly all signal (mean PR-AUC drop 0.275), while <code>Magnitude</code> (0.0003) and <code>depth_res</code> (−0.0035) add virtually nothing. Removing local activity collapses performance to near-chance (0.476 vs. 0.418). High macro SD (0.69 ± 0.33) reflects fold imbalance (Fold 2: 7.1% positive, PR-AUC ~0.14 vs. Fold 3: 82.5% positive, PR-AUC ~0.99). Top false positives occur in intense seismic swarms without an M ≥ 5.5 mainshock, such as <strong>Çanakkale (2017-02, 1,164 FPs, max M 5.3)</strong> and <strong>Manisa (2020-02, 1,088 FPs, max M 5.2)</strong>.
+  </div>
+
+  <div class="two-col">
+    <div class="figure-block">
+      <img src="figures/fig7_precision_recall.png" alt="Precision-Recall curves across models">
+      <div class="figure-caption"><strong>Figure 6 (RQ3).</strong> Pooled Precision–Recall curves comparing the 1-feature local activity threshold, Logistic Regression, and Gradient Boosting against ablation baselines.</div>
+    </div>
+    <div class="figure-block">
+      <img src="figures/fig8_confusion_ablation.png" alt="Confusion matrices and ablation results">
+      <div class="figure-caption"><strong>Figure 7 (RQ3).</strong> Confusion matrices and feature ablation demonstrating that local activity carries almost all discriminative power.</div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: DATA VISUALIZATION -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+  <h2><span class="sec-num">4</span> Data Visualization</h2>
+
+  <p>
+    To make every finding from <code>first_look.ipynb</code>, <code>preprocessing.ipynb</code>, and <code>analysis.ipynb</code> explorable, <code>visualization.ipynb</code> builds <strong>six interactive Plotly dashboards</strong> (<code>figures/figV1_*.html</code> – <code>figV6_*.html</code>) alongside high-resolution static exports (<code>figures/figV1_*.png</code> – <code>figV6_*.png</code>):
+  </p>
+
+  <ol>
+    <li><strong>Interactive Seismic Map (<code>figV1</code>):</strong> Plots M ≥ 3.0 events (<code>rms_flag == False</code>) and all 25 Gardner–Knopoff mainshocks (M ≥ 5.5) with dropdown toggles for <em>Region</em>, <em>Post-Mainshock vs. Background</em>, and <em>Depth (km)</em>, plus an interactive <em>Year slider</em> (2015–2026).</li>
+    <li><strong>Monthly Seismicity Timeline (<code>figV2</code>):</strong> Tracks all 153,008 events above global M<sub>c</sub> = 1.7 with range-selector buttons (2017–2018, 2020, 2023–2024, 2025–2026), bottom range slider, and view switchers for <em>Background vs. Post-Mainshock</em> and <em>By Region</em>.</li>
+    <li><strong>RQ1 Regional Rates &amp; <em>b</em>-Values (<code>figV3</code>):</strong> Dual-panel dashboard pairing annual rate vs. <em>b</em>-value (toggling All Events vs. Background Only) with interactive Gutenberg–Richter FMD curves across the 7 regions.</li>
+    <li><strong>RQ2a &amp; RQ2b Rate Surge &amp; Radial Clustering (<code>figV4</code>):</strong> Paired before/early/late rate trajectories filterable by mainshock magnitude class alongside radial spatial density ratios (0–15 km vs. 100–150 km).</li>
+    <li><strong>RQ2c Omori–Utsu Decay Explorer (<code>figV5</code>):</strong> Compares <em>p</em>-values across start times <em>S</em> and sequence M<sub>c</sub>, paired with an interactive sequence selector plotting log-binned observed daily rates against MLE Omori–Utsu curves.</li>
+    <li><strong>RQ3 Classification, Ablation &amp; Swarm Errors (<code>figV6</code>):</strong> Four-panel dashboard combining metric-selectable model comparison, per-fold block-CV PR-AUC, permutation feature importance, and top false-positive swarm clusters.</li>
+  </ol>
+
+  <div class="two-col">
+    <div class="figure-block">
+      <img src="figures/figV1_seismic_map.png" alt="Interactive seismic map static export">
+      <div class="figure-caption"><strong>Figure V1.</strong> Seismic map of Türkiye (M ≥ 3.0 events and 25 M ≥ 5.5 mainshocks) highlighting major fault zones and sequence clusters.</div>
+    </div>
+    <div class="figure-block">
+      <img src="figures/figV2_monthly_timeline.png" alt="Monthly seismicity timeline static export">
+      <div class="figure-caption"><strong>Figure V2.</strong> Monthly seismicity timeline (M ≥ 1.7, 2015–2026) showing background stability vs. major sequence spikes (2017, 2020, 2023, 2025).</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="figure-block">
+      <img src="figures/figV4_rate_surge_radial_density.png" alt="RQ2 rate surge and radial density dashboard">
+      <div class="figure-caption"><strong>Figure V4.</strong> Combined RQ2a paired daily rate surge and RQ2b radial spatial density ratios across the 21 isolated mainshocks.</div>
+    </div>
+    <div class="figure-block">
+      <img src="figures/figV6_classification.png" alt="RQ3 classification dashboard">
+      <div class="figure-caption"><strong>Figure V6.</strong> RQ3 four-panel summary: pooled/macro metrics, per-fold block-CV PR-AUC, permutation importance, and false-positive swarms.</div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: LIMITATIONS & CONCLUSION -->
+  <!-- ===================================================================== -->
+  <h2><span class="sec-num">5</span> Limitations &amp; Conclusion</h2>
+
+  <div class="callout warn">
+    <strong>Methodological Limitations:</strong>
+    <ul style="margin-top:4px; margin-bottom:0;">
+      <li><strong>Catalogue &amp; Depth Resolution:</strong> Data come solely from AFAD; 38.3% of events carry the fixed 7.0 km default depth, so depth findings rest on the resolved subset. Magnitude types are mixed (<code>ML</code> for M<sub>c</sub>/<em>b</em>-values, reported M for mainshocks), and short-term incompleteness hides small early aftershocks.</li>
+      <li><strong>Spatial &amp; Temporal Boundaries:</strong> The 50 km coastal buffer excludes Hellenic and Cyprus arc events, restricting Aegean and Mediterranean results to nearshore activity. Sequences triggered before 2015 (e.g., 2014 North Aegean Mw 6.9) have their late aftershocks labelled as background.</li>
+      <li><strong>RQ2 &amp; RQ3 Scope:</strong> RQ2 relies on 21 isolated mainshocks and circular L(M) counting regions that simplify elongated fault ruptures (such as the 2023 Kahramanmaraş doublet). RQ3 targets Gardner–Knopoff windows—a statistical convention rather than physical truth—and local activity is elevated inside windows by construction.</li>
+    </ul>
+  </div>
+
+  <p>
+    <strong>Conclusion:</strong> Across 358,305 cleaned AFAD events (2015–2026), Türkiye's seismicity is strongly structured by mainshock–aftershock sequences: the Aegean leads in annual frequency (5,502 events/yr), while Mediterranean and Southeastern Anatolia show flatter <em>b</em>-values driven by major sequences. Isolated M ≥ 5.5 mainshocks trigger a 26.5× median surge in daily rates, a 1,002× spatial concentration within 15 km, and Omori–Utsu decay with median <em>p</em> = 0.88. Finally, block-CV classification proves that short-term local event density—not magnitude or depth—carries virtually all power to distinguish post-mainshock activity from background seismicity, while non-mainshock swarms represent the primary source of false positives.
+  </p>
+
+</div>
+</body>
+</html>
